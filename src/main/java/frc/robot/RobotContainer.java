@@ -65,6 +65,7 @@ import frc.robot.commands.TurretShooter.manualHood_cmd;
 import frc.robot.commands.TurretShooter.manualShooter;
 import frc.robot.commands.TurretShooter.manualTurret;
 import frc.robot.commands.TurretShooter.stopTurret;
+import frc.robot.commands.Vision.driveToObject;
 //import frc.robot.commands.TurretShooter.stopShooter; //someone needs to explain this
 import frc.robot.commands.TurretShooter.lowerHood;
 import frc.robot.generated.TunerConstants;
@@ -108,6 +109,9 @@ public class RobotContainer {
     private final SS_Hopper hopper = new SS_Hopper();
     private final SS_Hanger hanger = new SS_Hanger();
     private final SS_Vision vision = new SS_Vision();
+
+    public driveToObject driveToObject = new driveToObject(drivetrain, vision);
+
 
     public aimTurretToTarget aimCommand = new aimTurretToTarget(drivetrain, turret);
     public alignTower alignTowerCommand = new alignTower(drivetrain);
@@ -256,6 +260,9 @@ public class RobotContainer {
         joystick.leftTrigger().whileTrue(manualPivotUp); //Intake in manually
         joystick.rightTrigger().whileTrue(manualPivotDown); //Intake out manually
         joystick.povRight().whileTrue(alignTowerCommand);
+
+        joystick.povUp().whileTrue(new driveToObject(drivetrain, vision));
+        //really bad driveToObject
 
         ///// Joystick 2////////////////////////////////////////////////////////////////////////////////////////////////////
         
