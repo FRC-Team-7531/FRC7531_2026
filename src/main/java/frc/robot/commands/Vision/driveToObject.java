@@ -22,8 +22,11 @@ public class driveToObject extends Command {
   private static final boolean REQUIRE_DETECTOR_PIPELINE = true;
 
   private static final double TOP_SPEED = TunerConstants.kSpeedAt12Volts.in(MetersPerSecond);
+  //increase these numbers later so robot go zoom
   private static final double MIN_SPEED = 0.15 * TOP_SPEED; // enough voltage to actually move
   private static final double MAX_SPEED = 0.30 * TOP_SPEED;
+
+  //change this later with a better model
   private static final double TOLERANCE_DEG = 2.0;          // done when within 2 degrees
   private static final double KP = MAX_SPEED / 20.0;        // full speed at 20 degrees of error
 
@@ -33,6 +36,7 @@ public class driveToObject extends Command {
       new SwerveRequest.RobotCentric().withDriveRequestType(DriveRequestType.OpenLoopVoltage);
   private final PIDController pid = new PIDController(KP, 0, 0);
   private Debouncer doneDebouncer = new Debouncer(0.2);
+  //; = ;
 
   public driveToObject(SS_Drivetrain drivetrain, SS_Vision vision) {
     this.drivetrain = drivetrain;
