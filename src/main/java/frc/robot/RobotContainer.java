@@ -66,6 +66,7 @@ import frc.robot.commands.TurretShooter.manualShooter;
 import frc.robot.commands.TurretShooter.manualTurret;
 import frc.robot.commands.TurretShooter.stopTurret;
 import frc.robot.commands.Vision.driveToObject;
+import frc.robot.commands.Vision.pointToObject;
 //import frc.robot.commands.TurretShooter.stopShooter; //someone needs to explain this
 import frc.robot.commands.TurretShooter.lowerHood;
 import frc.robot.generated.TunerConstants;
@@ -111,6 +112,7 @@ public class RobotContainer {
     private final SS_Vision vision = new SS_Vision();
 
     public driveToObject driveToObject = new driveToObject(drivetrain, vision);
+    public pointToObject pointToObject = new pointToObject(drivetrain, vision);
 
 
     public aimTurretToTarget aimCommand = new aimTurretToTarget(drivetrain, turret);
@@ -262,7 +264,8 @@ public class RobotContainer {
         joystick.povRight().whileTrue(alignTowerCommand);
 
         joystick.povUp().whileTrue(new driveToObject(drivetrain, vision));
-        //really bad driveToObject
+        joystick.povDown().whileTrue(new pointToObject(drivetrain, vision));
+        //really bad driveToObject, and point to object
 
         ///// Joystick 2////////////////////////////////////////////////////////////////////////////////////////////////////
         
